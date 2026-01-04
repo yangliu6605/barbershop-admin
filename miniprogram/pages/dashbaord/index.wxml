@@ -1,0 +1,49 @@
+<view class="container">
+  <!-- 日期选择 -->
+  <view class="filter-section">
+    <picker mode="date" bindchange="onDateChange">
+      <text>{{dateFilter || '请选择日期'}}</text>
+    </picker>
+    <view class="filter-reset-btn" bindtap="resetFilter">重置</view>
+  </view>
+
+  <!-- 列表 -->
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:else class="list">
+    <view wx:for="{{list}}" wx:key="_id" class="item">
+      <view class="item-header">
+        <view class="item-header-left">
+          <text class="name">{{item.customerName || '未知用户'}}</text>
+          <text class="status {{item.status}}">{{item.status === 'pending' ? '待处理' : (item.status === 'confirmed' ? '已确认' : '已取消')}}</text>
+        </view>
+        <button wx:if="{{item.status === 'pending'}}" 
+          
+          type="primary"
+          bindtap="onConfirmed"
+          data-id="{{item._id}}"
+          size="mini">确认</button>
+      </view>
+      <view class="item-body">
+        <view class="row">
+          <text class="label">电话：</text>
+          <text class="value">{{item.phoneNumber}}</text>
+        </view>
+        <view class="row">
+          <text class="label">时间：</text>
+          <text class="value">{{item.appointmentTime}}</text>
+        </view>
+        <view class="row" wx:if="{{item.services}}">
+          <text class="label">项目：</text>
+          <text class="value">{{item.services}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{list.length === 0}}" class="empty">暂无预约</view>
+    <!-- 分页 -->
+    <view class="pagination">
+      <button size="mini" bindtap="prevPage" disabled="{{page === 1}}">上一页</button>
+      <text class="page-num">第 {{page}} 页</text>
+      <button size="mini" bindtap="nextPage" disabled="{{list.length < pageSize}}">下一页</button>
+    </view>
+  </view>
+</view>

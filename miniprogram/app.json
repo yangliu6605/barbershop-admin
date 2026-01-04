@@ -1,0 +1,9 @@
+{
+  "pages": ["pages/dashbaord/index"],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "理发店小程序管理后台",
+    "navigationBarTextStyle": "black"
+  }
+}
