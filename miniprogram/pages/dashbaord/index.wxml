@@ -39,11 +39,5 @@
       </view>
     </view>
     <view wx:if="{{list.length === 0}}" class="empty">暂无预约</view>
-    <!-- 分页 -->
-    <view class="pagination">
-      <button size="mini" bindtap="prevPage" disabled="{{page === 1}}">上一页</button>
-      <text class="page-num">第 {{page}} 页</text>
-      <button size="mini" bindtap="nextPage" disabled="{{list.length < pageSize}}">下一页</button>
-    </view>
   </view>
 </view>

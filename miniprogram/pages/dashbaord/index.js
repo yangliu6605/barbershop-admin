@@ -6,8 +6,6 @@ Page({
     startDate: "",
     endDate: "",
     dateFilter: "",
-    page: 1,
-    pageSize: 20,
   },
   onLoad() {
     this.fetchList();
@@ -15,17 +13,15 @@ Page({
   async fetchList() {
     this.setData({ loading: true });
     try {
-      const { status, startDate, endDate, page, pageSize } = this.data;
-      const skip = (page - 1) * pageSize;
       const res = await wx.cloud.callFunction({
         name: "manageAdminAppoint",
         data: {
           action: "list",
-          status,
-          startDate,
-          endDate,
-          limit: pageSize,
-          skip,
+          status: this.data.status,
+          startDate: this.data.startDate,
+          endDate: this.data.endDate,
+          limit: 50,
+          skip: 0,
         },
       });
       if (!res.result || !res.result.success)
@@ -84,23 +80,6 @@ Page({
       endDate: "",
     });
     this.fetchList();
-  },
-
-  // 分页 - 上一页
-  prevPage() {
-    if (this.data.page === 1) return;
-    this.setData({ page: this.data.page - 1 }, () => {
-      this.fetchList();
-    });
-  },
-
-  // 分页 - 下一页
-  nextPage() {
-    // 如果这一页的数据不足 pageSize，则认为没有下一页
-    if (this.data.list.length < this.data.pageSize) return;
-    this.setData({ page: this.data.page + 1 }, () => {
-      this.fetchList();
-    });
   },
 
   // 确认订单
